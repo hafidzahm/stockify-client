@@ -62,7 +62,20 @@ export default function LoginPage() {
       setPassword("");
     } catch (error) {
       if (axios.isAxiosError(error) && error.response) {
-        toast.warning(error.response.data.message);
+        // The server answered: show its message (e.g. wrong username/password).
+        toast.warning(
+          error.response.data?.message ??
+            `Login failed (HTTP ${error.response.status}).`,
+        );
+      } else if (axios.isAxiosError(error) && error.code === "ECONNABORTED") {
+        toast.error("The server took too long to respond. Please try again.");
+        console.error(error);
+      } else if (axios.isAxiosError(error)) {
+        // No response received: DNS/network/CORS failure, server unreachable.
+        toast.error(
+          "Cannot reach the server. Check your connection and try again.",
+        );
+        console.error(error);
       } else {
         toast.error("An unexpected error occurred.");
         console.error(error);

@@ -53,3 +53,16 @@ export default tseslint.config({
   },
 })
 ```
+
+## Deployment
+
+CI/CD is GitHub Actions (`.github/workflows/ci-cd.yml`):
+
+- Pull requests to `main` and pushes to `main` build the client in the
+  Actions runner with `VITE_BACKEND=/api` (same-origin API through nginx;
+  do not bake an API domain into the build).
+- Pushes to `main` deploy the built `dist/` to `/var/www/stockify` on the
+  EC2 via SSH/rsync, then health-check https://stockify.hafizh.net/ and
+  `/api/`. No nginx or server restart is needed for a UI deploy.
+- Required repository secrets (names only): `EC2_HOST`, `EC2_USER`,
+  `EC2_SSH_KEY` (dedicated deploy key).

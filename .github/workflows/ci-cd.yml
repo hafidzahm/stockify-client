@@ -1,0 +1,95 @@
+name: CI/CD
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      # Same-origin API through nginx; never bake in an API domain.
+      - run: VITE_BACKEND=/api npm run build
+      - name: Verify build output
+        run: |
+          set -euo pipefail
+          test -f dist/index.html
+          if grep -R "stockify-api.hafizh.web.id" dist/; then
+            echo "Old hardcoded API domain found in build output" >&2
+            exit 1
+          fi
+          ls -lah dist dist/assets | head -40
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    name: Deploy to EC2
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      EC2_HOST: ${{ secrets.EC2_HOST }}
+      EC2_USER: ${{ secrets.EC2_USER }}
+      EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Deploy dist over SSH/rsync
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          RSYNC_SSH="ssh -i $HOME/.ssh/deploy_key -o BatchMode=yes -o ConnectTimeout=15"
+          DEST="$EC2_USER@$EC2_HOST:/var/www/stockify/"
+          # Assets first, index.html last, so a browser never loads a new
+          # index.html pointing at assets that are not there yet.
+          # No nginx restart and no server container restart: nginx serves
+          # the new static files on the next request.
+          rsync -az --delete --exclude=index.html \
+            --chmod=D755,F644 -e "$RSYNC_SSH" dist/ "$DEST"
+          rsync -az --chmod=D755,F644 -e "$RSYNC_SSH" \
+            dist/index.html "$DEST"
+      - name: Health-check deployed site
+        run: |
+          set -euo pipefail
+          for url in https://stockify.hafizh.net/ https://stockify.hafizh.net/api/; do
+            ok=""
+            for i in $(seq 1 15); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$url" || true)
+              echo "$url attempt $i: $code"
+              if [ "$code" = "200" ]; then ok=1; break; fi
+              sleep 2
+            done
+            if [ -z "$ok" ]; then
+              echo "Health-check failed for $url" >&2
+              exit 1
+            fi
+          done

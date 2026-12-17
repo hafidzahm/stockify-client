@@ -244,15 +244,18 @@ export default function VerifyOrderOutlet() {
 
   return (
     <div className="font-[family-name:Montserrat] bg-[url('data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%20width=%2732%27%20height=%2732%27%20fill=%27none%27%20stroke=%27rgb(0%200%200%20/%200.2)%27%3e%3cpath%20d=%27M0%20.5H31.5V32%27/%3e%3c/svg%3e')] flex flex-col justify-start items-center min-h-screen w-full">
-      <div className="flex flex-col max-w-6xl justify-center items-center w-full">
-        <div className="border border-gray-300 rounded-2xl flex flex-row items-center w-full p-5 justify-between">
-          <div className="w-full">
-            <h1 className="text-2xl font-bold">Check Order Items</h1>
-          </div>
+      <div className="flex w-full max-w-6xl flex-col items-center justify-center px-4 pt-4 pb-28 lg:px-5 lg:pt-5 lg:pb-24">
+        <div className="w-full">
+          <h1 className="text-[23px] leading-tight font-extrabold lg:text-2xl">
+            Check Order Items
+          </h1>
+          <p className="mt-1 text-[13px] font-semibold opacity-65">
+            Verify each item against the actual quantity received
+          </p>
         </div>
 
         {/* Alert for quantity verification */}
-        <div className="p-5 w-full">
+        <div className="w-full py-3">
           <Alert>
             <AlertCircle className="h-4 w-4" />
             <AlertTitle>Attention</AlertTitle>
@@ -263,7 +266,7 @@ export default function VerifyOrderOutlet() {
           </Alert>
         </div>
 
-        <div className="p-5 w-full">
+        <div className="w-full py-3">
           <Card>
             <CardContent>
               <div>
@@ -277,7 +280,7 @@ export default function VerifyOrderOutlet() {
           </Card>
         </div>
 
-        <div className="p-5 w-full gap-2 flex flex-col">
+        <div className="flex w-full flex-col gap-3 py-2">
           {detail?.items?.map((el) => {
             const verifiedItem = verifiedItems[el?._id];
             const isItemVerified = verifiedItem?.isChecked || false;
@@ -291,8 +294,13 @@ export default function VerifyOrderOutlet() {
               >
                 <CardHeader>
                   <div className="w-full flex justify-between items-center">
-                    <div className="w-full flex gap-5 items-center">
-                      <Checkbox
+                    <div className="flex w-full items-center gap-2">
+                      <label
+                        htmlFor={`item-${el?._id}`}
+                        className="flex size-11 shrink-0 cursor-pointer items-center justify-center"
+                        aria-label={`Verify ${el?.name}`}
+                      >
+                        <Checkbox
                         id={`item-${el?._id}`}
                         checked={isItemVerified}
                         onCheckedChange={(checked) => {
@@ -302,9 +310,10 @@ export default function VerifyOrderOutlet() {
                             itemQuantity
                           );
                         }}
-                        className="h-5 w-5 border-2 border-black"
-                      />
-                      <h1>{el?.name}</h1>
+                          className="h-6 w-6 border-2 border-black"
+                        />
+                      </label>
+                      <h1 className="font-extrabold">{el?.name}</h1>
                     </div>
 
                     {isItemVerified && (
@@ -315,7 +324,7 @@ export default function VerifyOrderOutlet() {
                   </div>
                 </CardHeader>
                 <CardContent>
-                  <div className="flex w-full justify-between items-center">
+                  <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-col">
                       <h1>Expected</h1>
                       <h1>
@@ -328,7 +337,8 @@ export default function VerifyOrderOutlet() {
                         <Input
                           id={`quantity-${el?._id}`}
                           type="text"
-                          className={`border-2 ${
+                          inputMode="numeric"
+                          className={`h-11 w-24 text-base font-extrabold ${
                             !isQuantityMatch
                               ? "border-red-500 bg-red-50"
                               : "border-black"
@@ -360,15 +370,15 @@ export default function VerifyOrderOutlet() {
         </div>
       </div>
 
-      <div className="font-[family-name:Montserrat] fixed bottom-4 flex justify-center items-center left-0 right-0 px-4 pt-10">
+      <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 flex items-center justify-center px-4 font-[family-name:Montserrat] lg:bottom-4">
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
           <DialogTrigger asChild>
-            <Button className="max-w-6xl m-auto" disabled={!allVerified}>
+            <Button className="h-[54px] w-full max-w-6xl text-[15px] font-black" disabled={!allVerified}>
               <CheckCircle2 className="mr-2 h-4 w-4" />
               Complete check
             </Button>
           </DialogTrigger>
-          <DialogContent className="sm:max-w-lg">
+          <DialogContent className="max-h-[92dvh] sm:max-w-lg max-lg:top-auto max-lg:right-0 max-lg:bottom-0 max-lg:left-0 max-lg:max-w-none max-lg:translate-x-0 max-lg:translate-y-0 max-lg:rounded-b-none">
             <DialogHeader>
               <DialogTitle className="font-[family-name:Montserrat]">
                 Order Verification
@@ -378,7 +388,7 @@ export default function VerifyOrderOutlet() {
               </DialogDescription>
             </DialogHeader>
 
-            <div className="-mx-6 max-h-[500px] overflow-y-auto px-6 text-sm">
+            <div className="-mx-6 max-h-[58dvh] overflow-y-auto px-6 text-sm lg:max-h-[500px]">
               <Card className="border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6 bg-blue-50">
                 <CardHeader className="border-b-4 border-black ">
                   <CardTitle className="font-[family-name:Montserrat] text-xl flex items-center gap-2">
@@ -418,7 +428,7 @@ export default function VerifyOrderOutlet() {
                     }
                     className="space-y-4 mt-2"
                   >
-                    <div className="flex items-center space-x-2">
+                    <div className="flex min-h-11 items-center space-x-2">
                       <RadioGroupItem value="completed" id="completed" />
                       <Label
                         htmlFor="completed"
@@ -430,7 +440,7 @@ export default function VerifyOrderOutlet() {
                         </span>
                       </Label>
                     </div>
-                    <div className="font-[family-name:Montserrat] flex items-center space-x-2">
+                    <div className="flex min-h-11 items-center space-x-2 font-[family-name:Montserrat]">
                       <RadioGroupItem value="rejected" id="rejected" />
                       <Label
                         htmlFor="rejected"
@@ -459,11 +469,11 @@ export default function VerifyOrderOutlet() {
                       }
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
-                      className={
+                      className={`text-base ${
                         orderStatus === "rejected" && !notes
                           ? "border-red-500"
                           : ""
-                      }
+                      }`}
                     />
                     {orderStatus === "rejected" && !notes && (
                       <p className="text-red-500 text-sm mt-1">
@@ -487,6 +497,36 @@ export default function VerifyOrderOutlet() {
                       <p className="font-bold">All items have been checked</p>
                     </div>
                   </div>
+                  <div className="flex flex-col lg:hidden">
+                    {detail?.items?.map((item) => {
+                      const verifiedItem = verifiedItems[item._id];
+                      return (
+                        <div
+                          key={item._id}
+                          className="flex items-center justify-between gap-3 border-b border-black/15 px-4 py-3 last:border-b-0"
+                        >
+                          <div className="min-w-0">
+                            <p className="font-extrabold">{item.name}</p>
+                            <p className="text-xs font-semibold opacity-65">
+                              Expected {item.quantity} {item.unit} · Actual{" "}
+                              {verifiedItem?.quantity || item.quantity}{" "}
+                              {item.unit}
+                            </p>
+                          </div>
+                          {verifiedItem?.isChecked ? (
+                            <span className="inline-flex shrink-0 items-center gap-1 font-bold text-green-700">
+                              <Check className="h-4 w-4" /> Verified
+                            </span>
+                          ) : (
+                            <span className="shrink-0 font-bold opacity-60">
+                              Not Verified
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="hidden lg:block">
                   <Table className="font-[family-name:Montserrat]">
                     <TableHeader>
                       <TableRow>
@@ -523,6 +563,7 @@ export default function VerifyOrderOutlet() {
                       })}
                     </TableBody>
                   </Table>
+                  </div>
                 </Card>
               </div>
             </div>
@@ -530,7 +571,7 @@ export default function VerifyOrderOutlet() {
             <DialogFooter className="font-[family-name:Montserrat]">
               <Button
                 onClick={() => submitVerification(detail?._id)}
-                className="w-full"
+                className="h-11 w-full font-extrabold"
                 disabled={orderStatus === "rejected" && !notes}
                 variant={orderStatus === "completed" ? "default" : "neutral"}
               >
@@ -547,7 +588,7 @@ export default function VerifyOrderOutlet() {
                 )}
               </Button>
               <DialogClose asChild>
-                <Button variant="neutral">Cancel</Button>
+                <Button variant="neutral" className="h-11 font-extrabold">Cancel</Button>
               </DialogClose>
             </DialogFooter>
           </DialogContent>

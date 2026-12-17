@@ -51,17 +51,17 @@ export default function DetailOrderPage() {
   return (
     <div className="bg-[url('data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%20width=%2732%27%20height=%2732%27%20fill=%27none%27%20stroke=%27rgb(0%200%200%20/%200.2)%27%3e%3cpath%20d=%27M0%20.5H31.5V32%27/%3e%3c/svg%3e')] flex flex-col justify-start items-center min-h-screen w-full">
       <div className="w-full max-w-7xl">
-        <div className="flex flex-row items-center px-5 pt-5 justify-between w-full ">
+        <div className="flex flex-col px-4 pt-4 justify-between w-full lg:flex-row lg:items-center lg:px-5 lg:pt-5">
           <div>
-            <h1 className="text-2xl font-bold">Detail Request Order</h1>
+            <h1 className="text-[23px] leading-tight font-extrabold lg:text-2xl">Detail Request Order</h1>
             <h1 className="text-lg opacity-50">
               Informasi detail request orderan
             </h1>
           </div>
         </div>
       </div>
-      <div className="p-2.5 w-full max-w-7xl">
-        <div className=" p-2.5 rounded-2xl border border-gray-400 bg-gray-300">
+      <div className="p-4 lg:p-2.5 w-full max-w-7xl">
+        <div className="rounded-xl border-2 border-border bg-secondary-background p-2.5 shadow-shadow font-[family-name:Montserrat]">
           <div className="px-5 pt-5">
             <h1>Order ID</h1>
             <h1 className="text-lg font-bold">{detail?.orderId}</h1>
@@ -92,9 +92,9 @@ export default function DetailOrderPage() {
           </div>
           {detail?.notes && (
             <div className="p-5 w-full">
-              <div className="border border-gray p-5 rounded-2xl">
+              <div className="border-2 border-border p-5 rounded-xl">
                 <h1 className="pb-5">Notes for this request order:</h1>
-                <div className="p-5 bg-gray-400 rounded-2xl">
+                <div className="p-5 bg-background rounded-xl border-2 border-border">
                   {detail?.notes}
                 </div>
               </div>

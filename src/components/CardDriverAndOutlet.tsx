@@ -22,23 +22,23 @@ export default function CardDriverAndOutlet({
   statistics,
 }: CardLogoAndName) {
   return (
-    <Card>
+    <Card className="bg-secondary-background py-0">
       <CardContent>
-        <div className="flex items-center p-4 w-full font-[family-name:Montserrat]">
-          <div className="w-16 rounded-full flex items-center justify-center text-lg font-semibold text-gray-700 overflow-hidden">
+        <div className="flex items-start gap-4 p-4 w-full font-[family-name:Montserrat]">
+          <div className="size-14 shrink-0 rounded-full border-2 border-border flex items-center justify-center text-lg font-semibold overflow-hidden lg:size-16">
             <img
               src={logo}
               className="w-full h-full object-cover rounded-full"
             />
           </div>
-          <div className="ml-10 flex-1 ">
+          <div className="min-w-0 flex-1">
             <h2 className="text-lg font-bold mb-1 text-gray-900">{name}</h2>
             <p>Order summary:</p>
-            <div className="flex justify-between font-normal gap-4">
+            <div className="mt-2 flex flex-wrap font-normal gap-x-4 gap-y-2">
               {statistics &&
                 Object.entries(statistics).map(([key, value]) => {
                   return (
-                    <div className="flex items-center gap-1">
+                    <div key={key} className="flex items-center gap-1">
                       <span className="">{value}</span>
                       <BadgeStatusColor status={key as OrderStatus} />
                     </div>

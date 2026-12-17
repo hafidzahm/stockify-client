@@ -63,7 +63,7 @@ export default function RegisterPage() {
 
   return (
     <div className="flex flex-col justify-center bg-[url('data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%20width=%2732%27%20height=%2732%27%20fill=%27none%27%20stroke=%27rgb(0%200%200%20/%200.2)%27%3e%3cpath%20d=%27M0%20.5H31.5V32%27/%3e%3c/svg%3e')] items-center min-h-dvh w-full bg-gray-200">
-      <Card className="w-full max-w-sm">
+      <Card className="mx-4 w-full max-w-sm bg-secondary-background">
         <CardHeader>
           <CardTitle>Register to Stockify</CardTitle>
           <CardDescription>Lets register your new account team</CardDescription>
@@ -105,7 +105,7 @@ export default function RegisterPage() {
                   <Label htmlFor="password">Role</Label>
                 </div>
                 <Select onValueChange={(val) => setRole(val)}>
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger className="h-11 w-full font-bold">
                     <SelectValue placeholder="Select a role..." />
                   </SelectTrigger>
                   <SelectContent className="font-[family-name:Montserrat]">
@@ -119,7 +119,7 @@ export default function RegisterPage() {
               </div>
             </div>
             <div className="flex flex-col gap-2 mt-10">
-              <Button type="submit" className="w-full">
+              <Button type="submit" className="h-11 w-full font-extrabold">
                 Register new account
               </Button>
             </div>

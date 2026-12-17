@@ -6,9 +6,9 @@ import {
   LogOut,
   ScrollText,
   House,
-  ClipboardPlus
 } from "lucide-react";
 import { warehouseNavMain } from "@/components/warehouseNav";
+import { outletNavMain } from "@/components/outletNav";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Sidebar,
@@ -54,27 +54,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
       },
     ];
   } else if (role === "outlet") {
-    navMain = [
-      {
-        title: "Home",
-        url: "/outlet/home",
-        icon: House,
-        isActive: true,
-      },
-      {
-        title: "Create Order",
-        url: "/outlet/request",
-        icon: ClipboardPlus,
-        isActive: true,
-      },
-
-      {
-        title: "Orders History",
-        url: "/outlet/orders",
-        icon: ScrollText,
-        isActive: true,
-      },
-    ];
+    navMain = outletNavMain;
   }
 
   const data = {

@@ -10,23 +10,28 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import {
-  warehouseMobileMoreNav,
-  warehouseMobilePrimaryNav,
-} from "@/components/warehouseNav";
+import type { NavType } from "@/types";
 
 /**
- * Warehouse mobile bottom navigation (locked Option A mockup).
+ * Mobile bottom navigation (locked Option A mockup, warehouse + outlet).
  * Neobrutalism components: white bar, black 2px top border, active item is
  * a blue (--main) pill with 2px black border and 3px hard shadow.
  * Rendered only below lg; the desktop sidebar returns at lg.
  */
-export default function MobileBottomNav() {
+export default function MobileBottomNav({
+  primaryNav,
+  moreNav,
+  ariaLabel,
+}: {
+  primaryNav: (NavType & { label: string })[];
+  moreNav: NavType[];
+  ariaLabel: string;
+}) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [moreOpen, setMoreOpen] = useState(false);
 
-  const moreActive = warehouseMobileMoreNav.some((item) =>
+  const moreActive = moreNav.some((item) =>
     pathname.startsWith(item.url)
   );
 
@@ -48,14 +53,12 @@ export default function MobileBottomNav() {
   return (
     <>
       <nav
-        aria-label="Warehouse"
+        aria-label={ariaLabel}
         className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 gap-1 border-t-2 border-border bg-secondary-background px-1 pt-1.5 pb-[calc(0.375rem+env(safe-area-inset-bottom))] font-[family-name:Montserrat] lg:hidden"
       >
-        {warehouseMobilePrimaryNav.map((item) => {
+        {primaryNav.map((item) => {
           const active =
-            item.url === "/warehouse/orders"
-              ? pathname.startsWith("/warehouse/orders")
-              : pathname === item.url;
+            pathname === item.url || pathname.startsWith(`${item.url}/`);
           const Icon = item.icon;
           return (
             <NavLink key={item.url} to={item.url} className={itemClass(active)}>
@@ -87,7 +90,7 @@ export default function MobileBottomNav() {
             </SheetTitle>
           </SheetHeader>
           <div className="flex flex-col gap-2 px-4">
-            {warehouseMobileMoreNav.map((item) => {
+            {moreNav.map((item) => {
               const active = pathname.startsWith(item.url);
               const Icon = item.icon;
               return (

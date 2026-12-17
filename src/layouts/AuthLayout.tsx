@@ -6,6 +6,14 @@ import {
 } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/Sidebar";
 import MobileBottomNav from "@/components/MobileBottomNav";
+import {
+  warehouseMobileMoreNav,
+  warehouseMobilePrimaryNav,
+} from "@/components/warehouseNav";
+import {
+  outletMobileMoreNav,
+  outletMobilePrimaryNav,
+} from "@/components/outletNav";
 import { cn } from "@/lib/utils";
 
 export default function AuthLayout() {
@@ -16,6 +24,10 @@ export default function AuthLayout() {
   }
 
   const isWarehouse = role === "warehouse";
+  const isOutlet = role === "outlet";
+  // Warehouse + outlet use the mobile bottom nav (Option A); driver keeps
+  // the drawer shell. Desktop sidebar returns at lg for both.
+  const hasMobileNav = isWarehouse || isOutlet;
   const initial = (sessionStorage.getItem("name") || "S")
     .trim()
     .charAt(0)
@@ -24,12 +36,12 @@ export default function AuthLayout() {
   return (
     <div className="flex flex-col bg-gray-200 min-h-dvh w-full">
       <SidebarProvider>
-        {/* sidebar: warehouse mobile uses bottom nav, sidebar returns at lg */}
-        <div className={cn(isWarehouse && "hidden lg:contents")}>
+        {/* sidebar: mobile bottom nav roles, sidebar returns at lg */}
+        <div className={cn(hasMobileNav && "hidden lg:contents")}>
           <AppSidebar />
         </div>
         <SidebarInset className="min-w-0">
-          {isWarehouse ? (
+          {hasMobileNav ? (
             <>
               {/* Mobile app bar (locked Option A mockup) */}
               <header className="sticky top-0 z-40 flex h-[60px] w-full shrink-0 items-center gap-2.5 border-b-2 border-border bg-secondary-background px-4 font-[family-name:Montserrat] lg:hidden">
@@ -59,12 +71,25 @@ export default function AuthLayout() {
           )}
 
           {/* page: bottom padding clears the mobile bottom nav */}
-          <div className={cn("min-w-0", isWarehouse && "pb-24 lg:pb-0")}>
+          <div className={cn("min-w-0", hasMobileNav && "pb-24 lg:pb-0")}>
             <Outlet />
           </div>
         </SidebarInset>
       </SidebarProvider>
-      {isWarehouse && <MobileBottomNav />}
+      {isWarehouse && (
+        <MobileBottomNav
+          primaryNav={warehouseMobilePrimaryNav}
+          moreNav={warehouseMobileMoreNav}
+          ariaLabel="Warehouse"
+        />
+      )}
+      {isOutlet && (
+        <MobileBottomNav
+          primaryNav={outletMobilePrimaryNav}
+          moreNav={outletMobileMoreNav}
+          ariaLabel="Outlet"
+        />
+      )}
     </div>
   );
 }

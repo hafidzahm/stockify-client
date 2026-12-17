@@ -122,11 +122,11 @@ export default function AssignOrderPage() {
   return (
     <div className="flex bg-[url('data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%20width=%2732%27%20height=%2732%27%20fill=%27none%27%20stroke=%27rgb(0%200%200%20/%200.2)%27%3e%3cpath%20d=%27M0%20.5H31.5V32%27/%3e%3c/svg%3e')] flex-col justify-start items-center min-h-screen w-full">
       <div className="w-full max-w-7xl flex flex-col">
-        <div className="flex flex-row items-center px-5 pt-5 justify-between w-full ">
+        <div className="flex flex-col px-4 pt-4 justify-between w-full lg:flex-row lg:items-center lg:px-5 lg:pt-5">
           <div className="flex flex-col w-full">
-            <div className="w-full flex flex-row justify-between items-center">
+            <div className="w-full flex flex-col gap-3 lg:flex-row lg:justify-between lg:items-center">
               <div>
-                <h1 className="text-2xl font-bold">
+                <h1 className="text-[23px] leading-tight font-extrabold lg:text-2xl">
                   Accept & Assign Incoming Order Requests
                 </h1>
                 <h1 className="text-lg opacity-50">
@@ -134,9 +134,9 @@ export default function AssignOrderPage() {
                 </h1>
               </div>
 
-              <div className="p-5">
+              <div className="lg:p-5">
                 <Select onValueChange={(val) => setFilter(val)}>
-                  <SelectTrigger className="w-[180px]">
+                  <SelectTrigger className="h-11 w-full font-bold lg:w-[180px]">
                     <SelectValue placeholder="Requested" />
                   </SelectTrigger>
                   <SelectContent className="font-[family-name:Space_Mono]">
@@ -151,7 +151,7 @@ export default function AssignOrderPage() {
           </div>
         </div>
 
-        <div className="p-5 flex flex-col w-full justify-center items-start">
+        <div className="p-4 lg:p-5 flex flex-col w-full justify-center items-start">
           <div className="w-full flex flex-col justify-center items-center">
             {orderData.length > 0 ? (
               <>
@@ -161,7 +161,7 @@ export default function AssignOrderPage() {
                     <div className="flex flex-col w-full gap-2  justify-center items-center">
                       {orderData?.map((el) => {
                         return (
-                          <Card key={el?._id} className="w-6xl py-5">
+                          <Card key={el?._id} className="w-full max-w-6xl bg-secondary-background py-5">
                             <CardHeader>
                               <div className="flex flex-row justify-between items-center">
                                 <h1>{el?.orderId}</h1>
@@ -171,7 +171,7 @@ export default function AssignOrderPage() {
                               </div>
                             </CardHeader>
                             <CardContent>
-                              <div className="min-w-full flex flex-row justify-between items-center">
+                              <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
                                 <div>
                                   <h1 className="text-lg font-bold">Outlet</h1>
                                   <h1>{el?.outlet?.name}</h1>
@@ -183,7 +183,7 @@ export default function AssignOrderPage() {
                                   <h1>{formatDate(el?.createdAt)}</h1>
                                 </div>
                               </div>
-                              <div className="p-5">
+                              <div className="py-5 lg:p-5">
                                 <Table>
                                   <TableHeader>
                                     <TableRow>
@@ -213,7 +213,7 @@ export default function AssignOrderPage() {
                                 onClick={() => {
                                   submitRequest(el._id);
                                 }}
-                                className="w-full"
+                                className="h-11 w-full font-extrabold"
                               >
                                 Accept Request Order
                               </Button>
@@ -229,7 +229,7 @@ export default function AssignOrderPage() {
                     <div className="flex flex-col gap-2 justify-center items-center w-full">
                       {orderData?.map((el) => {
                         return (
-                          <Card key={el?._id} className="w-6xl py-5">
+                          <Card key={el?._id} className="w-full max-w-6xl bg-secondary-background py-5">
                             <CardHeader>
                               <div className="flex flex-row w-full justify-between items-center">
                                 <h1>{el?.orderId}</h1>
@@ -239,7 +239,7 @@ export default function AssignOrderPage() {
                               </div>
                             </CardHeader>
                             <CardContent>
-                              <div className="flex flex-row justify-between items-center">
+                              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 <div>
                                   <h1 className="text-lg font-bold">Outlet</h1>
                                   <h1>{el?.outlet?.name}</h1>
@@ -251,7 +251,7 @@ export default function AssignOrderPage() {
                                   <h1>{formatDate(el?.createdAt)}</h1>
                                 </div>
                               </div>
-                              <div className="p-5">
+                              <div className="py-5 lg:p-5">
                                 <h1>items</h1>
                                 <Table>
                                   <TableHeader>
@@ -278,11 +278,11 @@ export default function AssignOrderPage() {
                               </div>
                             </CardContent>
                             <CardFooter>
-                              <div className="flex flex-row w-full gap-2 justify-between items-center">
+                              <div className="flex flex-col w-full gap-2 sm:flex-row sm:justify-between sm:items-center">
                                 <Select
                                   onValueChange={(e) => setSelectedDrivers(e)}
                                 >
-                                  <SelectTrigger className="w-1/2">
+                                  <SelectTrigger className="h-11 w-full font-bold sm:w-1/2">
                                     <SelectValue placeholder="Select driver" />
                                   </SelectTrigger>
                                   <SelectContent className="font-[family-name:Space_Mono]">
@@ -301,7 +301,7 @@ export default function AssignOrderPage() {
                                   </SelectContent>
                                 </Select>
                                 <Button
-                                  className="w-1/2"
+                                  className="h-11 w-full font-extrabold sm:w-1/2"
                                   onClick={() => submitDriver(el?._id)}
                                 >
                                   Assign Order to the Driver

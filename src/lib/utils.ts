@@ -20,8 +20,8 @@ export function formatDate(date: string | Date) {
 
 export function getStatusColor(status: string) {
   switch (status) {
-    case "required":
-      return "bg-yellow-500 text-white";
+    case "requested":
+      return "bg-yellow-400 text-black";
     case "approved":
       return "bg-blue-500 text-white";
     case "delivery":

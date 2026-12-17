@@ -15,7 +15,13 @@ import { toast } from "sonner";
 import { Label } from "@/components/ui/label";
 import { http } from "@/helpers/axios";
 
-export default function DialogAddInventory() {
+export default function DialogAddInventory({
+  triggerClassName,
+  triggerLabel = "Add Inventory Item",
+}: {
+  triggerClassName?: string;
+  triggerLabel?: string;
+}) {
   const [name, setName] = useState("");
   const [stock, setStock] = useState("");
   const [unit, setUnit] = useState("");
@@ -48,11 +54,11 @@ export default function DialogAddInventory() {
 
   return (
     <Dialog>
-      <form>
+      <form className="contents">
         <DialogTrigger asChild>
-          <Button>Add Inventory Item</Button>
+          <Button className={triggerClassName}>{triggerLabel}</Button>
         </DialogTrigger>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[425px] max-lg:top-auto max-lg:bottom-0 max-lg:left-0 max-lg:right-0 max-lg:max-w-none max-lg:translate-x-0 max-lg:translate-y-0 max-lg:rounded-b-none">
           <DialogHeader>
             <DialogTitle>Add Inventory Item</DialogTitle>
           </DialogHeader>
@@ -60,6 +66,7 @@ export default function DialogAddInventory() {
             <div className="grid gap-3">
               <Label htmlFor="name-1">Name Product</Label>
               <Input
+                className="h-12 text-base"
                 id="name-1"
                 type="text"
                 name="name"
@@ -73,6 +80,7 @@ export default function DialogAddInventory() {
             <div className="grid gap-3">
               <Label htmlFor="username-1">Stock</Label>
               <Input
+                className="h-12 text-base"
                 id="username-1"
                 type="number"
                 onChange={(e) => setStock(e.target.value)}
@@ -84,6 +92,7 @@ export default function DialogAddInventory() {
             <div className="grid gap-3">
               <Label htmlFor="username-1">Unit</Label>
               <Input
+                className="h-12 text-base"
                 id="username-1"
                 type="text"
                 onChange={(e) => {
@@ -97,6 +106,7 @@ export default function DialogAddInventory() {
             <div className="grid gap-3">
               <Label htmlFor="username-1">Category</Label>
               <Input
+                className="h-12 text-base"
                 id="username-1"
                 type="text"
                 name="username"
@@ -108,9 +118,15 @@ export default function DialogAddInventory() {
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <div>
-                <Button variant="neutral">Cancel</Button>
-                <Button onClick={onSubmitForm} ref={closeRef}>
+              <div className="flex w-full gap-2">
+                <Button variant="neutral" className="h-11 flex-1 font-extrabold">
+                  Cancel
+                </Button>
+                <Button
+                  onClick={onSubmitForm}
+                  ref={closeRef}
+                  className="h-11 flex-1 font-extrabold"
+                >
                   Save changes
                 </Button>
               </div>

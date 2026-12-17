@@ -16,7 +16,13 @@ import { toast } from "sonner";
 import { InventoryItem } from "@/types";
 import { Label } from "@/components/ui/label";
 
-export default function DialogEditStock({ id }: { id: string }) {
+export default function DialogEditStock({
+  id,
+  triggerClassName,
+}: {
+  id: string;
+  triggerClassName?: string;
+}) {
   const [inventory, setInventory] = useState<InventoryItem>({
     _id: "",
     name: "",
@@ -62,11 +68,13 @@ export default function DialogEditStock({ id }: { id: string }) {
 
   return (
     <Dialog>
-      <form>
+      <form className="contents">
         <DialogTrigger asChild>
-          <Button onClick={fetchInventoryById}>Edit stock</Button>
+          <Button onClick={fetchInventoryById} className={triggerClassName}>
+            Edit stock
+          </Button>
         </DialogTrigger>
-        <DialogContent className="sm:max-w-[425px]">
+        <DialogContent className="sm:max-w-[425px] max-lg:top-auto max-lg:bottom-0 max-lg:left-0 max-lg:right-0 max-lg:max-w-none max-lg:translate-x-0 max-lg:translate-y-0 max-lg:rounded-b-none">
           <DialogHeader>
             <DialogTitle>Edit stock of {inventory.name} </DialogTitle>
           </DialogHeader>
@@ -74,6 +82,7 @@ export default function DialogEditStock({ id }: { id: string }) {
             <div className="grid gap-3">
               <Label htmlFor="name-1">Stock</Label>
               <Input
+                className="h-12 text-base"
                 id="name-1"
                 type="number"
                 name="name"
@@ -85,9 +94,15 @@ export default function DialogEditStock({ id }: { id: string }) {
           </div>
           <DialogFooter>
             <DialogClose asChild>
-              <div>
-                <Button variant="neutral">Cancel</Button>
-                <Button onClick={onSubmitForm} ref={closeRef}>
+              <div className="flex w-full gap-2">
+                <Button variant="neutral" className="h-11 flex-1 font-extrabold">
+                  Cancel
+                </Button>
+                <Button
+                  onClick={onSubmitForm}
+                  ref={closeRef}
+                  className="h-11 flex-1 font-extrabold"
+                >
                   Save changes
                 </Button>
               </div>

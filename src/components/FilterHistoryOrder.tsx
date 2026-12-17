@@ -16,7 +16,7 @@ export function FilterHistoryOrder({
   return (
     <>
       <Select onValueChange={setFilter}>
-        <SelectTrigger className="w-[180px]">
+        <SelectTrigger className="h-11 w-full font-bold lg:w-[180px]">
           <SelectValue placeholder="Requested" />
         </SelectTrigger>
         <SelectContent className="font-[family-name:Montserrat]">

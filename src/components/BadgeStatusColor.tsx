@@ -11,7 +11,7 @@ export function BadgeStatusColor({ status }: StatusBadgeProps) {
 
   return (
     <Badge
-      className={`${colorClass} uppercase font-bold text-xs px-3 py-1 rounded-md`}
+      className={`${colorClass} shrink-0 rounded-md px-2 py-1 text-[10px] font-black tracking-wide uppercase shadow-[2px_2px_0_0_var(--border)]`}
     >
       {status?.replace("_", " ")}
     </Badge>

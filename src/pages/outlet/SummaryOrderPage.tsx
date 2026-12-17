@@ -101,7 +101,7 @@ export default function SummaryOrderPage() {
       </div>
 
       {/* Sticky Back / Submit bar above the bottom nav (Option A) */}
-      <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 px-4 lg:bottom-4">
+      <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 bg-[#e8eef7]/95 px-4 py-2 backdrop-blur lg:bottom-4 lg:bg-transparent lg:py-0 lg:backdrop-blur-none">
         <div className="mx-auto flex w-full max-w-6xl gap-3">
           <Button
             onClick={backEditOrder}

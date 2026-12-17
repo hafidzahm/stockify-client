@@ -179,7 +179,7 @@ export default function SummaryStatusPageOutlet() {
           </div>
         </div>
 
-        <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 flex w-full items-center justify-center px-4 lg:bottom-4">
+        <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 flex bg-[#e8eef7]/95 py-2 backdrop-blur lg:bg-transparent lg:py-0 lg:backdrop-blur-none w-full items-center justify-center px-4 lg:bottom-4">
           <Button
             className="h-[54px] w-full max-w-6xl text-[15px] font-black"
             onClick={navigateHome}

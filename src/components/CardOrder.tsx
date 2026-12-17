@@ -17,12 +17,17 @@ type CardOrder = {
   el: OrderType;
   nameButton: string;
   click?: React.MouseEventHandler<HTMLButtonElement>;
+  /** Mobile-first compact variant (outlet Option A): item-summary line
+   *  below lg, embedded table returns at lg. Opt-in so driver cards
+   *  keep today's layout unchanged. */
+  compact?: boolean;
 };
 
 export const CardOrderComponent: React.FC<CardOrder> = ({
   el,
   nameButton,
   click,
+  compact = false,
 }) => {
   return (
     <Card>
@@ -33,17 +38,30 @@ export const CardOrderComponent: React.FC<CardOrder> = ({
         </div>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-row justify-between items-center">
-          <div className="flex-2">
-            <h1 className="text-lg font-bold">Outlet</h1>
-            <h1>{el?.outlet?.name}</h1>
+        {compact ? (
+          <p className="text-xs font-semibold opacity-65">
+            {el?.outlet?.name} · {formatDate(el?.createdAt)}
+          </p>
+        ) : (
+          <div className="flex flex-row justify-between items-center">
+            <div className="flex-2">
+              <h1 className="text-lg font-bold">Outlet</h1>
+              <h1>{el?.outlet?.name}</h1>
+            </div>
+            <div className="flex-1">
+              <h1 className="text-lg font-bold">Request Date:</h1>
+              <h1>{formatDate(el?.createdAt)}</h1>
+            </div>
           </div>
-          <div className="flex-1">
-            <h1 className="text-lg font-bold">Request Date:</h1>
-            <h1>{formatDate(el?.createdAt)}</h1>
-          </div>
-        </div>
-        <div className="p-5">
+        )}
+        {compact && (
+          <p className="mt-2 text-[13px] leading-relaxed font-bold lg:hidden">
+            {el?.items
+              ?.map((item) => `${item.name} × ${item.quantity}`)
+              .join(" · ")}
+          </p>
+        )}
+        <div className={compact ? "hidden p-5 lg:block" : "p-5"}>
           <Table>
             <TableHeader>
               <TableRow>
@@ -65,7 +83,7 @@ export const CardOrderComponent: React.FC<CardOrder> = ({
         </div>
       </CardContent>
       <CardFooter>
-        <Button onClick={click} className="w-full">
+        <Button onClick={click} className={compact ? "h-11 w-full font-extrabold" : "w-full"}>
           <CheckCircle2 />
           {nameButton}
         </Button>

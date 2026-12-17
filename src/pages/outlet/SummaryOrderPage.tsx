@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { http } from "@/helpers/axios";
 import { OrderItem } from "@/types";
 import { useEffect } from "react";
@@ -63,70 +63,61 @@ export default function SummaryOrderPage() {
     navigate("/outlet/request", { state: orderItems });
   }
   return (
-    <div className="flex flex-col justify-start items-center min-h-screen w-full ">
-      <div className="flex flex-col max-w-6xl justify-center items-center w-full">
-        <div className="border border-gray-300 rounded-2xl flex flex-row items-center w-full p-5 justify-between">
-          <div>
-            <h1 className="text-2xl font-bold">Order Summary</h1>
-            <h1 className="text-lg opacity-50">
-              Lets review your request before submitting.
-            </h1>
-          </div>
-          {/* <div className="flex gap-2">
-              <Button>Create New Driver</Button>
-            </div> */}
-        </div>
-        {/*  */}
-        <div className=" w-full p-5 max-w-6xl justify-center items-center flex flex-col gap-2">
+    <div className="flex flex-col items-center bg-[url('data:image/svg+xml,%3csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2032%2032%27%20width=%2732%27%20height=%2732%27%20fill=%27none%27%20stroke=%27rgb(0%200%200%20/%200.2)%27%3e%3cpath%20d=%27M0%20.5H31.5V32%27/%3e%3c/svg%3e')] font-[family-name:Montserrat]">
+      <div className="w-full max-w-6xl px-4 pt-4 pb-28 lg:px-5 lg:pt-5 lg:pb-24">
+        <h1 className="text-[23px] leading-tight font-extrabold lg:text-2xl">
+          Order Summary
+        </h1>
+        <p className="mt-1 text-[13px] font-semibold opacity-65">
+          Lets review your request before submitting.
+        </p>
+
+        <div className="mt-4 flex flex-col gap-3">
           {orderItems.length > 0 ? (
-            <>
-              {orderItems.map((item) => {
-                return (
-                  <Card key={item._id} className="w-full">
-                    <div className="flex flex-row justify-between items-center">
-                      <CardContent>
-                        <div className="flex flex-col ">
-                          <h1 className="font-bold">{item.name}</h1>
-                          <h1 className="text-[12px]">
-                            {item.category} • In stock: {item.stock} {item.unit}
-                          </h1>
-                        </div>
-                      </CardContent>
-                      <CardContent>
-                        <h1>
-                          <span className="font-bold text-2xl">
-                            {item.quantity}
-                          </span>{" "}
-                          {item.unit}
-                        </h1>
-                      </CardContent>
-                    </div>
-                  </Card>
-                );
-              })}
-            </>
+            orderItems.map((item) => (
+              <Card key={item._id} className="gap-0 p-3.5 lg:p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <h3 className="text-[15px] leading-snug font-extrabold">
+                      {item.name}
+                    </h3>
+                    <p className="mt-0.5 text-xs font-semibold opacity-65">
+                      {item.category} • In stock: {item.stock} {item.unit}
+                    </p>
+                  </div>
+                  <p className="shrink-0">
+                    <span className="text-2xl font-black">{item.quantity}</span>{" "}
+                    <span className="text-sm font-bold">{item.unit}</span>
+                  </p>
+                </div>
+              </Card>
+            ))
           ) : (
-            <div className="p-5 ">
-              <h1>Oops, your bag is still empty</h1>
-            </div>
+            <p className="py-4 text-center font-bold opacity-70">
+              Oops, your bag is still empty
+            </p>
           )}
         </div>
       </div>
-      <div className="w-full flex flex-col gap-2 justify-center items-center left-0 right-0 px-4">
-        <Button
-          onClick={backEditOrder}
-          variant={"neutral"}
-          className="w-full max-w-6xl"
-        >
-          Back
-        </Button>
-        <Button
-          onClick={submitOrder}
-          disabled={orderItems.length === 0 ? true : false}
-          className="w-full max-w-6xl"
-        >
-          Submit Order
-        </Button>
+
+      {/* Sticky Back / Submit bar above the bottom nav (Option A) */}
+      <div className="fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-30 px-4 lg:bottom-4">
+        <div className="mx-auto flex w-full max-w-6xl gap-3">
+          <Button
+            onClick={backEditOrder}
+            variant="neutral"
+            className="h-[54px] flex-1 text-[15px] font-black"
+          >
+            Back
+          </Button>
+          <Button
+            onClick={submitOrder}
+            disabled={orderItems.length === 0}
+            className="h-[54px] flex-[2] text-[15px] font-black"
+          >
+            Submit Order
+          </Button>
+        </div>
       </div>
     </div>
   );

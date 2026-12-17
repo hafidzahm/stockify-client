@@ -68,7 +68,7 @@ export default function DialogEditStock({
 
   return (
     <Dialog>
-      <form>
+      <form className="contents">
         <DialogTrigger asChild>
           <Button onClick={fetchInventoryById} className={triggerClassName}>
             Edit stock

@@ -54,7 +54,7 @@ export default function DialogAddInventory({
 
   return (
     <Dialog>
-      <form>
+      <form className="contents">
         <DialogTrigger asChild>
           <Button className={triggerClassName}>{triggerLabel}</Button>
         </DialogTrigger>

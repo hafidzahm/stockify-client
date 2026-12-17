@@ -4,16 +4,11 @@ import {
   Command,
   GalleryVerticalEnd,
   LogOut,
-  LayoutDashboard,
-  Car,
-  Store,
   ScrollText,
-  Boxes,
-  Ambulance,
-  UserPlus,
   House,
   ClipboardPlus
 } from "lucide-react";
+import { warehouseNavMain } from "@/components/warehouseNav";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Sidebar,
@@ -42,50 +37,7 @@ export function AppSidebar({ ...props }: ComponentProps<typeof Sidebar>) {
   let navMain: NavType[] = [];
 
   if (role === "warehouse") {
-    navMain = [
-      {
-        title: "Dashboard",
-        url: "/warehouse/dashboard",
-        icon: LayoutDashboard,
-        isActive: true,
-      },
-      {
-        title: "Drivers",
-        url: "/warehouse/drivers",
-        icon: Car,
-        isActive: true,
-      },
-      {
-        title: "Outlets",
-        url: "/warehouse/outlets",
-        icon: Store,
-        isActive: true,
-      },
-      {
-        title: "Orders",
-        url: "/warehouse/orders",
-        icon: ScrollText,
-        isActive: true,
-      },
-      {
-        title: "Inventory",
-        url: "/warehouse/inventory",
-        icon: Boxes,
-        isActive: true,
-      },
-      {
-        title: "Assign Order",
-        url: "/warehouse/assign",
-        icon: Ambulance,
-        isActive: true,
-      },
-      {
-        title: "User",
-        url: "/warehouse/register",
-        icon: UserPlus,
-        isActive: true,
-      },
-    ];
+    navMain = warehouseNavMain;
   } else if (role === "driver") {
     navMain = [
       {
